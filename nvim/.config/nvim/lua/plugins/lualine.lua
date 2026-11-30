@@ -1,6 +1,6 @@
 return {
   src = 'https://github.com/nvim-lualine/lualine.nvim',
-  priority = 20,
+  priority = 10,
   config = function()
     local ll = require('lualine')
     ll.setup {

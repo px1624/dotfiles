@@ -1,6 +1,6 @@
 return {
   src = 'https://github.com/nvim-telescope/telescope.nvim',
-  priority = 20,
+  priority = 10,
   version = 'v0.2.2',
   config = function()
     local telescope = require('telescope')

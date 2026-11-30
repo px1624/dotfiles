@@ -12,5 +12,4 @@ vim.api.nvim_create_autocmd('PackChanged', {
 
 return {
   src = 'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
-  priority = 10
 }

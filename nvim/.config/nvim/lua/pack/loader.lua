@@ -25,8 +25,8 @@ function M.setup()
   local specs = M.read_specs()
 
   table.sort(specs, function(a, b)
-    local priority_a = a.priority or 9999
-    local priority_b = b.priority or 9999
+    local priority_a = a.priority or 0
+    local priority_b = b.priority or 0
     if (priority_a == priority_b) then
       return a.file_name < b.file_name
     end

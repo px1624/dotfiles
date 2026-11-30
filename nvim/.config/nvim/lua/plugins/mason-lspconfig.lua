@@ -1,6 +1,6 @@
 return {
   src = 'https://github.com/mason-org/mason-lspconfig.nvim',
-  priority = 20,
+  priority = 10,
   version = 'v2.3.0',
   config = function ()
     require("mason-lspconfig").setup({

@@ -1,7 +1,6 @@
 return {
   src = 'https://github.com/neovim/nvim-lspconfig',
   version = 'v2.13.0',
-  priority = 10,
   config = function()
     vim.api.nvim_create_autocmd('LspAttach', {
       group = vim.api.nvim_create_augroup('plugin: nvim-lspconfig lsp-attach', { clear = true }),
