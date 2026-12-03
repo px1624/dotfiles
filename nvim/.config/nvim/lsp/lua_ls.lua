@@ -13,7 +13,7 @@ return {
     Lua = {
       codeLens = { enable = true },
       hint = { enable = true, semicolon = 'Disable' },
-      runtime = { version = 'LuaJIT' },
+      runtime = { version = 'LuaJIT', pathStrict = true },
       workspace = {
         checkThirdParty = false,
         library = library,

@@ -5,7 +5,7 @@ local function lsp_status()
   for _, client in ipairs(clients) do
     table.insert(names, client.name)
   end
-  return ' ' .. table.concat(names, ', ')
+  return '󰒋 ' .. table.concat(names, ', ')
 end
 
 return {
