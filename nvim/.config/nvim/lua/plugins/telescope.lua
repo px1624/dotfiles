@@ -4,6 +4,63 @@ return {
   version = 'v0.2.2',
   config = function()
     local telescope = require('telescope')
+    local builtin = require('telescope.builtin')
+    local action_state = require('telescope.actions.state')
+    local actions = require('telescope.actions')
+
+    local function toggle_picker(picker_fn, opts)
+      opts = vim.tbl_extend('force', {}, opts or {})
+      local base_title = opts.prompt_title
+      local is_find_files = (picker_fn == builtin.find_files)
+      local show_hidden = opts.hidden or false
+
+      -- Cache additional_args once if it's a grep picker
+      if not is_find_files then
+        opts.additional_args = function()
+          return show_hidden and { '--hidden' } or {}
+        end
+      end
+
+      local user_attach = opts.attach_mappings
+
+      opts.attach_mappings = function(prompt_bufnr, map)
+        if user_attach then
+          user_attach(prompt_bufnr, map)
+        end
+
+        if not base_title then
+          local picker = action_state.get_current_picker(prompt_bufnr)
+          base_title = picker.prompt_title or "Search"
+        end
+
+        local function toggle_hidden()
+          opts.default_text = action_state.get_current_line()
+          show_hidden = not show_hidden
+          actions.close(prompt_bufnr)
+
+          opts.prompt_title = show_hidden and (base_title .. ' (Hidden)') or base_title
+          if is_find_files then
+            opts.hidden = show_hidden
+          end
+
+          picker_fn(opts)
+        end
+
+        map('i', '<C-h>', toggle_hidden, { desc = 'toggle_hidden' } )
+        map('n', '<C-h>', toggle_hidden, { desc = 'toggle_hidden' } )
+
+        return true
+      end
+
+      -- Initial state setup before first open
+      opts.prompt_title = show_hidden and (base_title .. ' (Hidden)') or base_title
+      if is_find_files then
+        opts.hidden = show_hidden
+      end
+
+      picker_fn(opts)
+    end
+
     telescope.setup {
       defaults = {
         file_ignore_patterns = {
@@ -23,26 +80,24 @@ return {
       },
     }
     telescope.load_extension('fzf')
-    local builtin = require('telescope.builtin')
-    vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
+    vim.keymap.set('n', '<leader>ff', function()
+      toggle_picker(builtin.find_files, { base_title = 'Find Files' })
+    end)
     vim.keymap.set('n', '<leader>sch', builtin.colorscheme, {})
     vim.keymap.set('n', '<C-p>', builtin.git_files, {})
     vim.keymap.set('n', '<leader>fw', function()
       local word = vim.fn.expand('<cword>')
-      builtin.grep_string{ search = word }
+      toggle_picker(builtin.grep_string, { search = word })
     end)
     vim.keymap.set('n', '<leader>fW', function()
       local word = vim.fn.expand('<cWORD>')
-      builtin.grep_string{ search = word }
+      toggle_picker(builtin.grep_string, { search = word })
     end)
     vim.keymap.set('n', '<leader>fs', function()
-      builtin.live_grep{ max_results = 5000 }
+      toggle_picker(builtin.live_grep, { max_results = 5000 })
     end)
     vim.keymap.set('n', '<leader>ne', function()
-      builtin.find_files{ cwd = vim.fn.stdpath("config") }
-    end)
-    vim.keymap.set('n', '<leader>fh', function()
-      builtin.find_files{ hidden = true }
+      builtin.find_files{ cwd = vim.fn.stdpath('config') }
     end)
     vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
 

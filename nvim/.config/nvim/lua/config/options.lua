@@ -78,7 +78,7 @@ vim.diagnostic.config {
 -- autocomplete
 vim.o.autocomplete = true
 -- popup for single item, don't insert automatically
-vim.opt.completeopt = { 'menuone', 'noinsert', 'noselect', 'fuzzy', 'popup' }
+vim.opt.completeopt = { 'menuone', 'noselect', 'fuzzy', 'popup' }
 -- completion source buffers (.)current (w)window (b)loaded (o)omnifunc
 vim.o.complete = '.,w,b,o'
 vim.o.autocompletedelay = 250
