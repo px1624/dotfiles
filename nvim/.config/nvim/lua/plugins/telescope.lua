@@ -64,7 +64,7 @@ return {
     telescope.setup {
       defaults = {
         file_ignore_patterns = {
-          '.git',
+          '%.git/',
           'node_modeules'
         },
         path_display = {
@@ -82,24 +82,24 @@ return {
     telescope.load_extension('fzf')
     vim.keymap.set('n', '<leader>ff', function()
       toggle_picker(builtin.find_files, { base_title = 'Find Files' })
-    end)
-    vim.keymap.set('n', '<leader>sch', builtin.colorscheme, {})
-    vim.keymap.set('n', '<C-p>', builtin.git_files, {})
+    end, { desc = 'Find files' })
+    vim.keymap.set('n', '<leader>sch', builtin.colorscheme, { desc = 'Select colorscheme' })
+    vim.keymap.set('n', '<C-p>', builtin.git_files, { desc = 'Find git files' })
     vim.keymap.set('n', '<leader>fw', function()
       local word = vim.fn.expand('<cword>')
       toggle_picker(builtin.grep_string, { search = word })
-    end)
+    end, { desc = 'Grep word under cursor' })
     vim.keymap.set('n', '<leader>fW', function()
       local word = vim.fn.expand('<cWORD>')
       toggle_picker(builtin.grep_string, { search = word })
-    end)
+    end, { desc = 'Grep WORD under cursor' })
     vim.keymap.set('n', '<leader>fs', function()
       toggle_picker(builtin.live_grep, { max_results = 5000 })
-    end)
+    end, { desc = 'Live grep' })
     vim.keymap.set('n', '<leader>ne', function()
       builtin.find_files{ cwd = vim.fn.stdpath('config') }
-    end)
-    vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
+    end, { desc = 'Find Neovim config files' })
+    vim.keymap.set('n', '<leader>vh', builtin.help_tags, { desc = 'Search help tags' })
 
     -- disable autocomplete on telescope prompt
     vim.api.nvim_create_autocmd('FileType', {
