@@ -1,6 +1,7 @@
 return {
   src = 'https://github.com/catppuccin/nvim',
   name = 'catppuccin',
+  priority = 0,
   config = function()
     require('catppuccin').setup {
       flavour = 'mocha',

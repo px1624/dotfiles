@@ -1,5 +1,6 @@
 return {
   src = 'https://github.com/nvim-treesitter/nvim-treesitter',
+  priority = 10,
   version = 'main',
   config = function()
     local ts = require('nvim-treesitter')

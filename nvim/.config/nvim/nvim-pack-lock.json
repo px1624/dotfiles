@@ -26,6 +26,10 @@
       "rev": "813d10a43d5d4eda4816e6a27eb6bf6250f75ea8",
       "src": "https://github.com/nvim-mini/mini.ai"
     },
+    "mini.operators": {
+      "rev": "4d4f06fa2147dcbf04dd37b8dd205c61165b8cfd",
+      "src": "https://github.com/nvim-mini/mini.operators"
+    },
     "mini.surround": {
       "rev": "77f376bdebb3440ad13bc40b48062b29bccb7577",
       "src": "https://github.com/nvim-mini/mini.surround"
