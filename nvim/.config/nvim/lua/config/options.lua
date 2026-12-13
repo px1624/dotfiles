@@ -42,8 +42,9 @@ vim.o.termguicolors = true
 -- dark mode
 vim.o.background = 'dark'
 
--- lines to keep visible above and below while scrolling
+-- lines to keep visible while scrolling
 vim.o.scrolloff = 8
+vim.o.sidescrolloff = 8
 
 -- time (ms) to wait for CursorHold event and swap file writes
 vim.o.updatetime = 50
